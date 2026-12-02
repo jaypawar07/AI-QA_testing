@@ -8,11 +8,13 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "check-client": "tsx src/shared/check-client.ts",
+    "llm:ping": "tsx src/shared/llm-ping.ts",
     "test:e2e": "playwright test",
     "playwright:install": "playwright install chromium"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
+    "@google/genai": "^3.6.1",
     "dotenv": "^18.0.10"
   },
   "devDependencies": {

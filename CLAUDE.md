@@ -13,7 +13,7 @@ Pipeline: `explorer → generator → runner → analyzer → (human review) →
 | `src/runner/` | Runs generated tests and collects results, traces and screenshots. |
 | `src/analyzer/` | Uses Claude to triage failures into clear, reproducible bug reports. |
 | `src/delivery/` | Packages human-approved reports for the client. Never sends unreviewed output. |
-| `src/shared/` | Config loading (`env.ts`), Anthropic client (`anthropic.ts`), client config types and safety checks (`client-config.ts`). |
+| `src/shared/` | Config loading (`env.ts`), provider-neutral AI client (`llm.ts`) with Claude (`anthropic.ts`) and Gemini (`gemini.ts`) behind it, client config types and safety checks (`client-config.ts`). |
 | `clients/` | One JSON config per client (`clients/<name>.json`), validated against `clients/client.schema.json`. |
 | `reports/` | Generated output, per client and run. Git-ignored. |
 | `tests/generated/<client>/` | Generated Playwright specs (created by the generator). |
@@ -22,6 +22,7 @@ Pipeline: `explorer → generator → runner → analyzer → (human review) →
 
 - `npm run typecheck` — type-check everything
 - `npm run check-client -- clients/<name>.json` — validate a client config and check its env vars are set
+- `npm run llm:ping` — one tiny request to the configured AI provider to confirm the key and model work
 - `npm run test:e2e` — run Playwright tests (Chromium only)
 - `npm run playwright:install` — install the Chromium browser
 
@@ -42,8 +43,9 @@ Pipeline: `explorer → generator → runner → analyzer → (human review) →
 ## Coding conventions
 
 - TypeScript, strict mode, ES modules. Use `.js` extensions in relative imports (NodeNext resolution).
-- Get the Anthropic client and model from `createAnthropic()` in `src/shared/anthropic.ts`. Never hardcode a model name; it comes from `ANTHROPIC_MODEL`.
-- Use SDK types (`Anthropic.MessageParam`, `Anthropic.Message`, ...) instead of redefining them.
+- AI calls go through `createLlm()` in `src/shared/llm.ts`. `AI_PROVIDER` (`anthropic` or `gemini`) picks the provider; feature code must not depend on which one is active.
+- Never hardcode a model name; it comes from `ANTHROPIC_MODEL` or `GEMINI_MODEL`.
+- If a feature truly needs one provider's special capability, use `createAnthropic()` / `createGemini()` directly, keep it in one module, and use that SDK's own types instead of redefining them.
 - Read config through `src/shared/env.ts`; don't read `process.env` ad hoc in feature code (credentials go through `resolveCredentials`).
 - Keep modules small and single-purpose; pass the `ClientConfig` object explicitly rather than using globals.
 - Write outputs to `reports/<client>/<timestamp>/`. No database for now; plain JSON and Markdown files.
