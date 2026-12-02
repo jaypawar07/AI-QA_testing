@@ -5,8 +5,8 @@
   "allowedDomains": ["www.saucedemo.com"],
   "testLogin": {
     "loginUrl": "/",
-    "usernameEnv": "SAUCEDEMO_USERNAME",
-    "passwordEnv": "SAUCEDEMO_PASSWORD"
+    "usernameEnv": "SAUCEDEMO_USER",
+    "passwordEnv": "SAUCEDEMO_PASS"
   },
   "keyFlows": [
     {

@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "check-client": "tsx src/shared/check-client.ts",
     "llm:ping": "tsx src/shared/llm-ping.ts",
+    "run-tests": "tsx src/runner/run.ts",
     "test:e2e": "playwright test",
     "playwright:install": "playwright install chromium"
   },
