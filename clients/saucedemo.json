@@ -1,0 +1,33 @@
+{
+  "$schema": "./client.schema.json",
+  "name": "saucedemo",
+  "baseUrl": "https://www.saucedemo.com",
+  "allowedDomains": ["www.saucedemo.com"],
+  "testLogin": {
+    "loginUrl": "/",
+    "usernameEnv": "SAUCEDEMO_USERNAME",
+    "passwordEnv": "SAUCEDEMO_PASSWORD"
+  },
+  "keyFlows": [
+    {
+      "name": "login",
+      "description": "Log in with the test account and land on the products page; invalid credentials show an error."
+    },
+    {
+      "name": "browse-and-sort",
+      "description": "View the product list, sort by name and price, open a product detail page."
+    },
+    {
+      "name": "cart",
+      "description": "Add and remove items from the cart; cart badge count stays correct."
+    },
+    {
+      "name": "checkout",
+      "description": "Complete checkout with fake customer info up to the order confirmation page (demo site, no real payment)."
+    },
+    {
+      "name": "logout",
+      "description": "Log out from the side menu and confirm protected pages redirect to login."
+    }
+  ]
+}

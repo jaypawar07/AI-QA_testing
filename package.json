@@ -1,0 +1,24 @@
+{
+  "name": "ai-qa-service",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered QA testing: explore a web app, generate Playwright tests, run them, and draft bug reports for human review.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "check-client": "tsx src/shared/check-client.ts",
+    "test:e2e": "playwright test",
+    "playwright:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
